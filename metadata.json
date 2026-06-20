@@ -1,0 +1,6 @@
+{
+  "name": "PDL Setlist Pro",
+  "description": "Uma ferramenta profissional para criação e gerenciamento de setlists musicais com cifras, transposição automática e assistência por IA.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

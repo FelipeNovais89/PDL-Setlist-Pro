@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "Song": {
+      "title": "Song",
+      "description": "A musical song with chords and metadata",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "content": { "type": "string" },
+        "content_simplificada": { "type": "string" },
+        "original_key": { "type": "string" },
+        "bpm": { "type": "string" },
+        "duration": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "original_key"]
+    },
+    "Setlist": {
+      "title": "Setlist",
+      "description": "A sequence of songs and pauses for a performance",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "song_ids": { "type": "array", "items": { "type": "string" } },
+        "blocks": { "type": "array" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "groupId": { "type": "string" },
+        "location": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" }
+      },
+      "required": ["name", "date"]
+    },
+    "Ensaio": {
+      "title": "Ensaio",
+      "description": "A rehearsal session",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "location": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "groupId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "groupId"]
+    },
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "User evaluation for a specific song",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "conhecimento": { "type": "number" },
+        "ensaio": { "type": "number" },
+        "show": { "type": "number" },
+        "comentarioConhecimento": { "type": "string" },
+        "comentarioEnsaio": { "type": "string" },
+        "comentarioShow": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conhecimento", "ensaio", "show"]
+    },
+    "BlockEvaluation": {
+      "title": "BlockEvaluation",
+      "description": "User evaluation for a block or sub-block",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "execucao": { "type": "number" },
+        "energia": { "type": "number" },
+        "entrosamento": { "type": "number" },
+        "comentario": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "execucao", "energia", "entrosamento"]
+    },
+    "Grupo": {
+      "title": "Grupo",
+      "description": "A group/band of musicians",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string" },
+        "estilos": { "type": "array", "items": { "type": "string" } },
+        "descricao": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "tema": {
+          "type": "object",
+          "properties": {
+            "darkPrimaria": { "type": "string" },
+            "darkDestaque": { "type": "string" },
+            "lightPrimaria": { "type": "string" },
+            "lightDestaque": { "type": "string" }
+          }
+        },
+        "admins": { "type": "array", "items": { "type": "string" } },
+        "criadoPor": { "type": "string" },
+        "criadoEm": { "type": "string", "format": "date-time" },
+        "totalMembros": { "type": "number" }
+      },
+      "required": ["nome", "estilos", "tema", "admins", "criadoPor"]
+    },
+    "Membro": {
+      "title": "Membro",
+      "description": "A member of a group",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "papel": { "type": "string", "enum": ["adm", "membro", "editor", "visualizador", "convidado"] },
+        "acesso": { "type": "string", "enum": ["ilimitado", "temporario"] },
+        "expiracaoAcesso": { "type": "string", "format": "date-time" },
+        "aprovadoPor": { "type": "string" },
+        "entradoEm": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "papel", "acesso"]
+    },
+    "Solicitacao": {
+      "title": "Solicitacao",
+      "description": "A request to join a group",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "grupoId": { "type": "string" },
+        "grupoNome": { "type": "string" },
+        "status": { "type": "string", "enum": ["pendente", "aprovado", "rejeitado"] },
+        "criadoEm": { "type": "string", "format": "date-time" },
+        "atualizadoEm": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grupoId", "status"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User's global profile and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "gruposIds": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Global user profiles"
+    },
+    "grupos/{grupoId}": {
+      "schema": "Grupo",
+      "description": "Musical groups"
+    },
+    "grupos/{grupoId}/membros/{userId}": {
+      "schema": "Membro",
+      "description": "Group members"
+    },
+    "solicitacoes/{solicitacaoId}": {
+      "schema": "Solicitacao",
+      "description": "Join requests"
+    },
+    "users/{userId}/songs/{songId}": {
+      "schema": "Song",
+      "description": "User's personal song library (Legacy/Private)"
+    },
+    "setlists/{setlistId}": {
+      "schema": "Setlist",
+      "description": "Setlists filtered by active groupId"
+    },
+    "grupos/{grupoId}/ensaios/{ensaioId}": {
+      "schema": "Ensaio",
+      "description": "Rehearsal sessions for a group"
+    },
+    "bloquinhosSalvos/{subBlockSavedId}": {
+      "schema": "SavedSubBlock",
+      "description": "Sub-Blocks (Banco de Sub-Blocos) filtered by active groupId"
+    },
+  }
+}
