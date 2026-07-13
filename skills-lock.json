@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "google-flights": {
+      "source": "skillhq/flight-search",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "20bd61c2b20e2525e79804a80046071ddbad401c9b857ae1e36b3a04b363d89a"
+    }
+  }
+}
